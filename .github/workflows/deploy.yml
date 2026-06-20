@@ -60,7 +60,7 @@ jobs:
       deploy_ssh_proxy:    ${{ steps.parse.outputs.deploy_ssh_proxy }}
       deploy_compute_agent: ${{ steps.parse.outputs.deploy_compute_agent }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - id: resolve
         env:
           INPUT_SHA: ${{ inputs.sha }}
@@ -127,7 +127,7 @@ jobs:
     if: ${{ always() && needs.resolve-sha.result == 'success' && (needs.verify-ci.result == 'success' || needs.verify-ci.result == 'skipped') }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.resolve-sha.outputs.sha }}
 
